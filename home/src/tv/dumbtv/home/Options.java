@@ -117,6 +117,7 @@ public final class Options extends Activity {
 
     /** OK plays the chosen sound; the TV's own click is switched off on these views (Sounds). */
     private void okSound(KeyEvent e) {
+        Sounds.key(e);
         if (e.getAction() != KeyEvent.ACTION_DOWN || e.getRepeatCount() != 0) return;
         int code = e.getKeyCode();
         if ((code == KeyEvent.KEYCODE_DPAD_CENTER || code == KeyEvent.KEYCODE_ENTER

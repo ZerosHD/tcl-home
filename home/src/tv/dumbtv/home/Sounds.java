@@ -91,7 +91,11 @@ final class Sounds {
         ViewTreeObserver tree = root.getViewTreeObserver();
         tree.addOnGlobalLayoutListener(() -> mute(root));
         tree.addOnGlobalFocusChangeListener((from, to) -> {
-            if (from != null && to != null && from != to) sounds.move();
+            // Only a move the remote just asked for. Focus also moves by itself, for instance when
+            // the tiles are rebuilt because the Play Store updated an app while the lock screen
+            // was up; that must stay silent.
+            boolean byKey = android.os.SystemClock.uptimeMillis() - lastArrow < 400;
+            if (byKey && root.hasWindowFocus() && from != null && to != null && from != to) sounds.move();
         });
     }
 
@@ -115,6 +119,23 @@ final class Sounds {
         if (from == null) return false;
         View to = from.focusSearch(direction);
         return to != null && to != from && to.requestFocus(direction);
+    }
+
+    /** When an arrow key was last pressed on a screen of TCL Home. */
+    private static long lastArrow;
+
+    /** Notes an arrow key; Home and Options call it for every key they dispatch. */
+    static void key(android.view.KeyEvent e) {
+        if (e.getAction() != android.view.KeyEvent.ACTION_DOWN) return;
+        switch (e.getKeyCode()) {
+            case android.view.KeyEvent.KEYCODE_DPAD_UP:
+            case android.view.KeyEvent.KEYCODE_DPAD_DOWN:
+            case android.view.KeyEvent.KEYCODE_DPAD_LEFT:
+            case android.view.KeyEvent.KEYCODE_DPAD_RIGHT:
+                lastArrow = android.os.SystemClock.uptimeMillis();
+                break;
+            default:
+        }
     }
 
     private static void mute(View v) {
