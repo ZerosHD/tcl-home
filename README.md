@@ -9,6 +9,11 @@ Casten vom Handy (Chromecast, AirPlay), Fernbedienung, Sprachsuche und die
 HDMI-Eingänge bleiben. Alles läuft per ADB vom Computer aus, ohne Root. Nichts
 wird gelöscht, nur deaktiviert. Alles lässt sich zurückdrehen.
 
+Entwickelt und getestet auf einem TCL 65C735. Andere TCL-Fernseher mit Google TV
+(Android TV 11 oder neuer) funktionieren in der Regel genauso.
+
+**Du brauchst:** einen Windows-PC im selben WLAN wie der TV und etwa 20 Minuten.
+
 ## Windows: einmal einrichten
 
 **1. Git für Windows installieren.** Dafür brauchst du kein winget. Auf
@@ -27,7 +32,11 @@ git clone https://github.com/ZerosHD/tcl-home tcl
 
 Jetzt liegt auf dem Desktop ein Ordner `tcl`.
 
-**3. platform-tools hineinlegen.** Die heruntergeladene ZIP entpacken. Den
+**3. platform-tools hineinlegen.** Die
+[platform-tools für Windows](https://dl.google.com/android/repository/platform-tools-latest-windows.zip)
+von Google herunterladen (offizielle Seite:
+[developer.android.com/tools/releases/platform-tools](https://developer.android.com/tools/releases/platform-tools))
+und die ZIP entpacken. Den
 entstandenen Ordner **`platform-tools`** (da drin liegen `adb.exe` und viele
 andere Dateien) komplett in den Ordner `tcl` auf dem Desktop schieben. Mehr musst
 du mit den Dateien nicht machen.
@@ -70,6 +79,28 @@ Minute anlassen.
 
 Alle Befehle unten funktionieren genauso: In CMD schreibst du `tcl backup`, in
 Git Bash, auf dem Mac oder unter Linux `./tcl.sh backup`.
+
+### Danach (empfohlen)
+
+Edle Hintergründe für Home-Screen und Sperrbildschirm (Satellitenfotos,
+Sehenswürdigkeiten, Gemälde; danach erneuert der TV sie täglich selbst):
+
+```bat
+tcl hintergruende edel
+```
+
+Die App-Tasten der Fernbedienung (Netflix, YouTube, ...) neu belegen:
+
+```bat
+tcl tasten
+```
+
+Am TV unter **Optionen** (oben rechts im Home-Screen):
+
+- *Sperrbildschirm › Ort für Wetter und Gebetszeiten*: deine Stadt wählen
+- *Sperrbildschirm › Fußball-Vereine* und *Fußball-Ligen*: deine Vereine und Ligen
+- *Sperrbildschirm › Gebetszeiten*: Berechnungsmethode wählen oder *Aus*
+- *Sperrbildschirm nach*: wann der Sperrbildschirm erscheint
 
 ## Was passiert
 
